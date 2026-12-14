@@ -172,6 +172,7 @@ class MainActivity : ComponentActivity() {
         }
         setContent {
             EuthopiarTheme {
+                var previousCrash by remember { mutableStateOf(CrashDiagnostics.readPrevious(applicationContext)) }
                 var showSplash by rememberSaveable { mutableStateOf(!isWarmStart) }
 
                 androidx.compose.runtime.LaunchedEffect(showSplash) {
@@ -187,20 +188,49 @@ class MainActivity : ComponentActivity() {
                     }
                 }
 
-                Box(
-                    modifier = Modifier
-                        .fillMaxSize()
-                        .background(MaterialTheme.colorScheme.background)
-                ) {
-                    AppNavHost(registry = PluginRegistry.Default)
-
-                    if (showSplash) {
-                        AppIgnitionSequence(
-                            onIgnitionFinished = {
-                                hasShownSplashInProcess = true
-                                showSplash = false
+                if (previousCrash != null) {
+                    androidx.compose.material3.AlertDialog(
+                        onDismissRequest = { },
+                        title = { androidx.compose.material3.Text("Previous startup crash captured") },
+                        text = {
+                            androidx.compose.foundation.text.selection.SelectionContainer {
+                                androidx.compose.material3.Text(
+                                    previousCrash!!.take(5000),
+                                    style = MaterialTheme.typography.bodySmall
+                                )
                             }
-                        )
+                        },
+                        confirmButton = {
+                            androidx.compose.material3.TextButton(onClick = {
+                                val clipboard = getSystemService(CLIPBOARD_SERVICE) as android.content.ClipboardManager
+                                clipboard.setPrimaryClip(
+                                    android.content.ClipData.newPlainText("Euthopiar crash report", previousCrash)
+                                )
+                            }) { androidx.compose.material3.Text("Copy report") }
+                        },
+                        dismissButton = {
+                            androidx.compose.material3.TextButton(onClick = {
+                                CrashDiagnostics.clear(applicationContext)
+                                previousCrash = null
+                            }) { androidx.compose.material3.Text("Continue") }
+                        }
+                    )
+                } else {
+                    Box(
+                        modifier = Modifier
+                            .fillMaxSize()
+                            .background(MaterialTheme.colorScheme.background)
+                    ) {
+                        AppNavHost(registry = PluginRegistry.Default)
+
+                        if (showSplash) {
+                            AppIgnitionSequence(
+                                onIgnitionFinished = {
+                                    hasShownSplashInProcess = true
+                                    showSplash = false
+                                }
+                            )
+                        }
                     }
                 }
             }
@@ -210,7 +240,9 @@ class MainActivity : ComponentActivity() {
     override fun onResume() {
         super.onResume()
         PipController.onRequestPip = { enterPipMode() }
-        com.euthopiar.data.tv.TvCompanionManager.getInstance(applicationContext).onAppForegrounded()
+        runCatching {
+            com.euthopiar.data.tv.TvCompanionManager.getInstance(applicationContext).onAppForegrounded()
+        }.onFailure { android.util.Log.e("MainActivity", "TV foreground callback failed", it) }
         lifecycleScope.launch(Dispatchers.IO) {
             if (com.euthopiar.ui.splash.AppLaunchCoordinator.isIgnitionActive.value) {
                 com.euthopiar.ui.splash.AppLaunchCoordinator.isIgnitionActive.first { !it }
@@ -222,8 +254,12 @@ class MainActivity : ComponentActivity() {
 
     override fun onStop() {
         super.onStop()
-        com.euthopiar.data.tv.TvCompanionManager.getInstance(applicationContext).onAppBackgrounded()
-        com.euthopiar.data.sync.supabase.SupabaseSyncManager.getInstance(applicationContext).flushPendingChangesAsync()
+        runCatching {
+            com.euthopiar.data.tv.TvCompanionManager.getInstance(applicationContext).onAppBackgrounded()
+        }.onFailure { android.util.Log.e("MainActivity", "TV background callback failed", it) }
+        runCatching {
+            com.euthopiar.data.sync.supabase.SupabaseSyncManager.getInstance(applicationContext).flushPendingChangesAsync()
+        }.onFailure { android.util.Log.e("MainActivity", "Pending sync flush failed", it) }
     }
 
     fun enterPipMode() {
