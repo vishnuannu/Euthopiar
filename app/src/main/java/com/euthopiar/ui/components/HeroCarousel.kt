@@ -305,7 +305,7 @@ fun HeroCarousel(
     val targetHazeColor = if (currentSlideItem != null) {
         rememberPosterTint(
             itemId = currentSlideItem.id,
-            imageUrl = currentSlideItem.backdropUrl ?: currentSlideItem.posterUrl,
+            imageUrl = currentSlideItem.posterUrl ?: currentSlideItem.backdropUrl,
             fallbackColor = EuthopiarColors.AmbientIndigo
         )
     } else EuthopiarColors.AmbientIndigo
