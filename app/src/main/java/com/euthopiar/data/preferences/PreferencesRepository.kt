@@ -29,7 +29,7 @@ enum class CardScaleMode(
     COMPACT("compact", "Compact (Original)", "1.0x Vertical, 1.0x Horizontal cards", 1.0f, 1.0f);
 
     companion object {
-        fun fromId(id: String?): CardScaleMode = entries.firstOrNull { it.id == id } ?: FLAGSHIP
+        fun fromId(id: String?): CardScaleMode = entries.firstOrNull { it.id == id } ?: COMPACT
     }
 }
 
