@@ -33,12 +33,13 @@ object CrashDiagnostics {
         val previous = Thread.getDefaultUncaughtExceptionHandler()
         Thread.setDefaultUncaughtExceptionHandler { thread, error ->
             try {
+                val trace = java.io.StringWriter().also { error.printStackTrace(java.io.PrintWriter(it)) }.toString()
                 val report = buildString {
                     appendLine("Euthopiar crash diagnostic")
                     appendLine("Thread: ${thread.name}")
                     appendLine("Time: ${java.time.Instant.now()}")
                     appendLine()
-                    error.printStackTrace(java.io.PrintWriter(this))
+                    append(trace)
                 }
                 context.applicationContext.openFileOutput(FILE_NAME, Context.MODE_PRIVATE).use {
                     it.write(report.toByteArray(Charsets.UTF_8))
