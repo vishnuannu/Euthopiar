@@ -2,9 +2,9 @@ name: Euthopiar Staging CI
 
 on:
   push:
-    branches: [ develop, ui-hindi-airflix ]
+    branches: [ main, ui-hindi-airflix ]
   pull_request:
-    branches: [ develop, ui-hindi-airflix ]
+    branches: [ main, ui-hindi-airflix ]
 
 jobs:
   build-and-test:
