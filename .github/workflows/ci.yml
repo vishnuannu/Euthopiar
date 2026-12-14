@@ -32,9 +32,11 @@ jobs:
         run: ./gradlew testDebugUnitTest --no-daemon
 
       - name: Assemble Debug APK
+        if: always()
         run: ./gradlew assembleDebug --no-daemon
 
       - name: Upload Debug APK
+        if: always()
         uses: actions/upload-artifact@v4
         with:
           name: euthopiar-debug-apk
