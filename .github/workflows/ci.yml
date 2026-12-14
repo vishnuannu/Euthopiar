@@ -1,11 +1,10 @@
 name: Euthopiar Staging CI
 
 on:
-  workflow_dispatch:
   push:
     branches: [ develop, ui-hindi-airflix ]
   pull_request:
-    branches: [ develop ]
+    branches: [ develop, ui-hindi-airflix ]
 
 jobs:
   build-and-test:
