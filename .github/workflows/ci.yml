@@ -1,6 +1,7 @@
 name: Euthopiar Staging CI
 
 on:
+  workflow_dispatch:
   push:
     branches: [ main, ui-hindi-airflix ]
   pull_request:
