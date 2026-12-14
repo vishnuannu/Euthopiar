@@ -26,37 +26,84 @@ import kotlinx.coroutines.launch
 import okio.Path.Companion.toOkioPath
 import java.util.concurrent.TimeUnit
 
+object CrashDiagnostics {
+    private const val FILE_NAME = "last-crash.txt"
+
+    fun install(context: Context) {
+        val previous = Thread.getDefaultUncaughtExceptionHandler()
+        Thread.setDefaultUncaughtExceptionHandler { thread, error ->
+            try {
+                val trace = java.io.StringWriter().also { error.printStackTrace(java.io.PrintWriter(it)) }.toString()
+                val report = buildString {
+                    appendLine("Euthopiar crash diagnostic")
+                    appendLine("Thread: ${thread.name}")
+                    appendLine("Time: ${java.time.Instant.now()}")
+                    appendLine()
+                    append(trace)
+                }
+                context.applicationContext.openFileOutput(FILE_NAME, Context.MODE_PRIVATE).use {
+                    it.write(report.toByteArray(Charsets.UTF_8))
+                }
+            } catch (_: Throwable) {
+            } finally {
+                previous?.uncaughtException(thread, error)
+            }
+        }
+    }
+
+    fun readPrevious(context: Context): String? = try {
+        context.openFileInput(FILE_NAME).bufferedReader().use { it.readText() }.takeIf { it.isNotBlank() }
+    } catch (_: Exception) {
+        null
+    }
+
+    fun clear(context: Context) {
+        runCatching { context.deleteFile(FILE_NAME) }
+    }
+}
+
 class EuthopiarApp : Application(), SingletonImageLoader.Factory {
     override fun onCreate() {
         super.onCreate()
+        CrashDiagnostics.install(this)
         val prefs = getSharedPreferences("euthopiar_session", Context.MODE_PRIVATE)
         val lastIndex = prefs.getInt("launch_session_index", 0)
         val nextIndex = lastIndex + 1
         prefs.edit().putInt("launch_session_index", nextIndex).apply()
         AppSessionManager.initialize(nextIndex)
 
-        // Initialize 50MB HTTP disk cache and connection pool immediately
-        DohDns.initHttpCache(cacheDir)
-        com.euthopiar.core.util.TmdbBridge.initDiskCache(cacheDir)
-        com.euthopiar.core.util.TmdbBridge.configureStaticCatalog(com.euthopiar.core.BuildConfig.STATIC_CATALOG_BASE_URL)
+        // Startup hardening: isolate optional native/network/plugin initializers so one
+        // failing subsystem cannot terminate the entire application before the first frame.
+        fun safeStartupInit(name: String, block: () -> Unit) {
+            try {
+                block()
+            } catch (t: Throwable) {
+                android.util.Log.e("EuthopiarStartup", "Startup initializer failed: $name", t)
+            }
+        }
 
-        // Immediately warm DNS in parallel for all critical media, poster CDN, and metadata hosts
-        // BEFORE any UI, catalog, or Coil image requests fire!
-        DohDns.DEFAULT.prefetch(
-            "euthopiar-vault.sehgalvansh716.workers.dev",
-            "thearcreactorguy.github.io",
-            "image.tmdb.org",
-            "api.themoviedb.org",
-            "graphql.anilist.co"
-        )
-
-        // Synchronously initialize JsPluginStorage, AddonRepository, and P2P engine instances
-        com.euthopiar.core.js.JsPluginStorage.getInstance(this)
-        com.euthopiar.core.addons.AddonRepository.getInstance(this)
-        com.euthopiar.core.p2p.P2pStreamingEngine.initialize(this)
-        com.euthopiar.core.p2p.P2pSettingsRepository.initialize(this)
-        com.euthopiar.core.browser.HeadlessWebResolver.getInstance(this)
-        com.euthopiar.data.tv.TvCompanionManager.getInstance(this)
+        safeStartupInit("http-cache") { DohDns.initHttpCache(cacheDir) }
+        safeStartupInit("tmdb-cache") { com.euthopiar.core.util.TmdbBridge.initDiskCache(cacheDir) }
+        safeStartupInit("static-catalog") {
+            com.euthopiar.core.util.TmdbBridge.configureStaticCatalog(
+                com.euthopiar.core.BuildConfig.STATIC_CATALOG_BASE_URL
+            )
+        }
+        safeStartupInit("dns-prefetch") {
+            DohDns.DEFAULT.prefetch(
+                "euthopiar-vault.sehgalvansh716.workers.dev",
+                "thearcreactorguy.github.io",
+                "image.tmdb.org",
+                "api.themoviedb.org",
+                "graphql.anilist.co"
+            )
+        }
+        safeStartupInit("plugin-storage") { com.euthopiar.core.js.JsPluginStorage.getInstance(this) }
+        safeStartupInit("addon-repository") { com.euthopiar.core.addons.AddonRepository.getInstance(this) }
+        safeStartupInit("p2p-engine") { com.euthopiar.core.p2p.P2pStreamingEngine.initialize(this) }
+        safeStartupInit("p2p-settings") { com.euthopiar.core.p2p.P2pSettingsRepository.initialize(this) }
+        safeStartupInit("headless-web-resolver") { com.euthopiar.core.browser.HeadlessWebResolver.getInstance(this) }
+        safeStartupInit("tv-companion") { com.euthopiar.data.tv.TvCompanionManager.getInstance(this) }
 
         val appScope = CoroutineScope(Dispatchers.IO)
 

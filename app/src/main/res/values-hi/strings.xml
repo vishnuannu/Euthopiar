@@ -1,0 +1,142 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Euthopiar</string>
+    <string name="download_channel_name">डाउनलोड</string>
+    <string name="download_channel_description">मीडिया डाउनलोड की प्रगति और स्थिति</string>
+
+    <!-- त्रुटि संदेश -->
+    <string name="error_offline_title">आप ऑफलाइन हैं</string>
+    <string name="error_offline_hint">अपना इंटरनेट कनेक्शन जाँचें और फिर कोशिश करें।</string>
+    <string name="error_source_failed_title">यह स्रोत काम नहीं कर रहा है</string>
+    <string name="error_source_failed_hint">कोई दूसरा स्रोत आज़माएँ।</string>
+    <string name="error_no_sources_title">अभी कोई स्रोत नहीं है</string>
+    <string name="error_no_sources_hint">देखना शुरू करने के लिए कोई स्रोत जोड़ें।</string>
+    <string name="error_generic_title">कुछ गड़बड़ हुई</string>
+    <string name="error_generic_hint">थोड़ी देर बाद फिर कोशिश करें।</string>
+    <string name="error_no_results_title">कोई परिणाम नहीं मिला</string>
+    <string name="error_no_results_query_title">"%1$s" के लिए कोई परिणाम नहीं मिला</string>
+    <string name="error_no_results_hint">वर्तनी जाँचें या कोई दूसरा स्रोत आज़माएँ।</string>
+
+    <!-- सामान्य क्रियाएँ -->
+    <string name="action_retry">फिर कोशिश करें</string>
+    <string name="action_try_another_source">दूसरा स्रोत आज़माएँ</string>
+    <string name="action_go_back">वापस जाएँ</string>
+    <string name="action_add_source">स्रोत जोड़ें</string>
+    <string name="action_connect">कनेक्ट करें</string>
+    <string name="action_disconnect">डिस्कनेक्ट करें</string>
+    <string name="action_save">सेव करें</string>
+    <string name="action_cancel">रद्द करें</string>
+    <string name="action_done">हो गया</string>
+    <string name="action_clear">हटाएँ</string>
+
+    <!-- सेटिंग्स -->
+    <string name="settings_title">सेटिंग्स</string>
+    <string name="settings_section_account">अकाउंट और प्रोफ़ाइल</string>
+    <string name="settings_section_sources">कंटेंट स्रोत</string>
+    <string name="settings_section_accounts">कनेक्ट किए गए अकाउंट</string>
+    <string name="settings_section_playback">प्लेबैक</string>
+    <string name="settings_section_subtitles">सबटाइटल और ऑडियो</string>
+    <string name="settings_section_downloads">डाउनलोड और स्टोरेज</string>
+    <string name="settings_section_privacy">प्राइवेसी</string>
+    <string name="settings_section_network_privacy">नेटवर्क और प्राइवेसी</string>
+    <string name="settings_section_advanced">एडवांस सेटिंग्स</string>
+    <string name="settings_section_about">ऐप के बारे में</string>
+
+    <!-- स्रोत और अकाउंट -->
+    <string name="settings_sources_title">स्रोत</string>
+    <string name="settings_sources_subtitle">स्रोत जोड़ें, अपडेट करें या हटाएँ</string>
+    <string name="settings_sources_active_count">%1$d सक्रिय</string>
+    <string name="settings_active_source_title">सक्रिय स्रोत</string>
+    <string name="settings_active_source_subtitle">कैटलॉग और सर्च के लिए डिफ़ॉल्ट स्रोत</string>
+    <string name="settings_trakt_title">देखने की हिस्ट्री सिंक करें</string>
+    <string name="settings_trakt_subtitle_connected">@%1$s के रूप में कनेक्ट है</string>
+    <string name="settings_trakt_subtitle_disconnected">देखने की प्रगति और हिस्ट्री सिंक करें</string>
+    <string name="settings_trakt_connected">कनेक्ट है</string>
+    <string name="settings_trakt_not_connected">कनेक्ट नहीं है</string>
+    <string name="settings_trakt_auto_scrobble_title">अपने-आप सिंक करें</string>
+    <string name="settings_trakt_auto_scrobble_subtitle">देखते समय Trakt को अपडेट रखें</string>
+    <string name="settings_simkl_title">Simkl अकाउंट</string>
+    <string name="settings_simkl_subtitle_connected">Simkl से कनेक्ट है</string>
+    <string name="settings_simkl_subtitle_disconnected">Anime, TV शो और फिल्में Simkl से सिंक करें</string>
+    <string name="settings_simkl_auto_scrobble_title">अपने-आप सिंक करें</string>
+    <string name="settings_simkl_auto_scrobble_subtitle">देखते समय Simkl को अपडेट रखें</string>
+    <string name="settings_whats_new_title">नया क्या है</string>
+    <string name="settings_whats_new_subtitle">नए फीचर और सुधार देखें</string>
+    <string name="settings_debrid_title">प्रीमियम लिंक सेवाएँ</string>
+    <string name="settings_debrid_subtitle">Real-Debrid, AllDebrid या TorBox के साथ तेज़ स्ट्रीमिंग लिंक</string>
+    <string name="settings_default_quality_title">स्ट्रीमिंग क्वालिटी</string>
+    <string name="settings_default_quality_subtitle">पसंदीदा वीडियो रिज़ॉल्यूशन</string>
+    <string name="settings_autoplay_next_title">अगला एपिसोड अपने-आप चलाएँ</string>
+    <string name="settings_autoplay_next_subtitle">अगले एपिसोड को अपने-आप कतार में रखें</string>
+    <string name="settings_seek_interval_title">डबल टैप स्किप समय</string>
+    <string name="settings_seek_interval_subtitle">आगे या पीछे जाने के सेकंड</string>
+    <string name="settings_subtitle_size_title">सबटाइटल का आकार</string>
+    <string name="settings_subtitle_color_title">सबटाइटल का रंग</string>
+    <string name="settings_subtitle_preview_text">सबटाइटल का प्रीव्यू टेक्स्ट</string>
+    <string name="settings_wifi_only_title">केवल Wi-Fi पर डाउनलोड करें</string>
+    <string name="settings_wifi_only_subtitle">मोबाइल डेटा बचाएँ</string>
+    <string name="settings_storage_cache_title">स्टोरेज और कैश</string>
+    <string name="settings_storage_cache_subtitle">कैश की गई इमेज और डेटा: %1$s</string>
+    <string name="settings_clear_cache_action">कैश साफ़ करें</string>
+    <string name="settings_doh_title">सुरक्षित DNS</string>
+    <string name="settings_doh_subtitle">एन्क्रिप्टेड डोमेन नेम रिज़ॉल्यूशन</string>
+    <string name="settings_extra_content_title">अतिरिक्त कंटेंट स्रोत</string>
+    <string name="settings_extra_content_subtitle">वैकल्पिक अतिरिक्त कैटलॉग स्रोत दिखाएँ</string>
+    <string name="settings_card_scale_title">पोस्टर का आकार</string>
+    <string name="settings_card_scale_subtitle">कैटलॉग की सभी पंक्तियों में पोस्टर का आकार बदलें</string>
+
+    <!-- कास्ट और बाहरी प्लेबैक -->
+    <string name="cast_title">कास्ट और बाहरी प्लेबैक</string>
+    <string name="cast_subtitle">स्मार्ट TV या बाहरी वीडियो प्लेयर पर चलाएँ</string>
+    <string name="cast_external_player_header">बाहरी प्लेयर में खोलें</string>
+    <string name="cast_network_header">TV पर कास्ट करें</string>
+    <string name="cast_searching_devices">डिवाइस खोजे जा रहे हैं…</string>
+    <string name="cast_no_devices_found">इस Wi-Fi नेटवर्क पर कोई डिवाइस नहीं मिला। दोबारा खोजने के लिए रिफ्रेश करें।</string>
+    <string name="cast_copy_stream_link">वीडियो लिंक कॉपी करें</string>
+    <string name="cast_stream_link_copied">वीडियो लिंक कॉपी हो गया</string>
+
+    <!-- प्लेयर कंट्रोल -->
+    <string name="player_speed">स्पीड</string>
+    <string name="player_audio_subtitles">ऑडियो और सबटाइटल</string>
+    <string name="player_settings">प्लेयर सेटिंग्स</string>
+    <string name="player_next_episode">अगला एपिसोड</string>
+    <string name="player_connecting">स्ट्रीम से कनेक्ट हो रहा है…</string>
+    <string name="player_finding_source">स्रोत खोजा जा रहा है…</string>
+    <string name="player_starting">शुरू हो रहा है…</string>
+    <string name="player_taking_longer">सामान्य से अधिक समय लग रहा है</string>
+    <string name="player_skip_recap">रीकैप छोड़ें</string>
+    <string name="player_skip_outro">आउट्रो छोड़ें</string>
+    <string name="player_episodes">एपिसोड</string>
+    <string name="player_sources">स्रोत</string>
+    <string name="player_quality">क्वालिटी</string>
+    <string name="player_skip_intro">इंट्रो छोड़ें</string>
+
+    <!-- फिल्म और शो विवरण -->
+    <string name="details_play">चलाएँ</string>
+    <string name="details_resume">जहाँ छोड़ा था वहाँ से चलाएँ</string>
+    <string name="details_trailer">ट्रेलर</string>
+    <string name="details_add_to_watchlist">वॉचलिस्ट में जोड़ें</string>
+    <string name="details_in_watchlist">वॉचलिस्ट में है</string>
+    <string name="details_episodes">एपिसोड</string>
+    <string name="details_cast">कलाकार और क्रू</string>
+    <string name="details_similar">इसी तरह के टाइटल</string>
+    <string name="details_overview">जानकारी</string>
+
+    <!-- होम स्क्रीन -->
+    <string name="home_continue_watching">देखना जारी रखें</string>
+    <string name="home_trending">अभी ट्रेंडिंग</string>
+    <string name="home_popular_movies">लोकप्रिय फिल्में</string>
+    <string name="home_popular_series">लोकप्रिय सीरीज़</string>
+    <string name="home_top_10">टॉप 10</string>
+
+    <!-- नेविगेशन बार -->
+    <string name="settings_navbar_style_title">नेविगेशन बार का स्टाइल</string>
+    <string name="settings_navbar_style_subtitle">किनारे तक फैला बार या फ्लोटिंग पिल चुनें</string>
+    <string name="settings_navbar_style_docked">किनारे तक फैला बार</string>
+    <string name="settings_navbar_style_floating">फ्लोटिंग ग्लास पिल</string>
+
+    <!-- एक्सेसिबिलिटी -->
+    <string name="settings_section_accessibility">एक्सेसिबिलिटी</string>
+    <string name="settings_reduce_motion_title">एनिमेशन कम करें</string>
+    <string name="settings_reduce_motion_subtitle">ऐप के एनिमेशन, कैरोसेल और ट्रांज़िशन कम करें</string>
+</resources>
