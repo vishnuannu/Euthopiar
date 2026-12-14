@@ -201,7 +201,7 @@ fun HeroCarousel(
         windowDimensions.isTV -> (configuration.screenHeightDp * 0.60f + 40f).coerceIn(480f, 600f).dp
         windowDimensions.isCompactHeight -> (configuration.screenHeightDp * 0.72f).coerceIn(240f, 320f).dp
         windowDimensions.isTablet -> (configuration.screenHeightDp * 0.56f).coerceIn(380f, 540f).dp
-        else -> (configuration.screenHeightDp * 0.60f + 40f).coerceIn(480f, 600f).dp
+        else -> (configuration.screenHeightDp * 0.48f + 28f).coerceIn(360f, 440f).dp
     }
     val contentBottomPadding = if (windowDimensions.isCompactHeight) Dimens.spacing12 else Dimens.spacing24
     val heroWidthPx = with(density) { configuration.screenWidthDp.dp.toPx() }
