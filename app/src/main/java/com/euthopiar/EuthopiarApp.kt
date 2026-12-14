@@ -26,9 +26,45 @@ import kotlinx.coroutines.launch
 import okio.Path.Companion.toOkioPath
 import java.util.concurrent.TimeUnit
 
+object CrashDiagnostics {
+    private const val FILE_NAME = "last-crash.txt"
+
+    fun install(context: Context) {
+        val previous = Thread.getDefaultUncaughtExceptionHandler()
+        Thread.setDefaultUncaughtExceptionHandler { thread, error ->
+            try {
+                val report = buildString {
+                    appendLine("Euthopiar crash diagnostic")
+                    appendLine("Thread: ${thread.name}")
+                    appendLine("Time: ${java.time.Instant.now()}")
+                    appendLine()
+                    error.printStackTrace(java.io.PrintWriter(this))
+                }
+                context.applicationContext.openFileOutput(FILE_NAME, Context.MODE_PRIVATE).use {
+                    it.write(report.toByteArray(Charsets.UTF_8))
+                }
+            } catch (_: Throwable) {
+            } finally {
+                previous?.uncaughtException(thread, error)
+            }
+        }
+    }
+
+    fun readPrevious(context: Context): String? = try {
+        context.openFileInput(FILE_NAME).bufferedReader().use { it.readText() }.takeIf { it.isNotBlank() }
+    } catch (_: Exception) {
+        null
+    }
+
+    fun clear(context: Context) {
+        runCatching { context.deleteFile(FILE_NAME) }
+    }
+}
+
 class EuthopiarApp : Application(), SingletonImageLoader.Factory {
     override fun onCreate() {
         super.onCreate()
+        CrashDiagnostics.install(this)
         val prefs = getSharedPreferences("euthopiar_session", Context.MODE_PRIVATE)
         val lastIndex = prefs.getInt("launch_session_index", 0)
         val nextIndex = lastIndex + 1
